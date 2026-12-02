@@ -64,28 +64,41 @@ export async function POST(request: NextRequest) {
     const supabase = createAdminClient();
 
     const { data, error } = await supabase.rpc(
-      "register_attendee",
+      "register_walk_in_attendee",
       {
         p_data: parsed.data,
+        p_staff_id: staff.id,
       }
     );
 
     if (error || !data) {
-      console.error("Walk-in registration error:", error?.code);
+      console.error("Walk-in check-in error:", error?.code);
 
-      throw new Error("Registration failed");
+      throw new Error("Registration and check-in failed");
     }
 
     if (!data.success) {
       const messages: Record<string, string> = {
         DUPLICATE_MOBILE:
-          "This mobile number is already registered.",
+          "This mobile number is already registered. Please use the existing QR pass.",
+
         REGISTRATION_CLOSED:
           "Event registration is closed.",
+
         EVENT_FULL:
           "Event capacity has been reached.",
+
         EVENT_NOT_FOUND:
           "Event not found.",
+
+        GATE_CLOSED:
+          "Gate entry is currently closed.",
+
+        OUTSIDE_EVENT_HOURS:
+          "Check-in is allowed only during event hours.",
+
+        ACCESS_DENIED:
+          "You are not authorized to check in attendees.",
       };
 
       return NextResponse.json(
@@ -93,18 +106,28 @@ export async function POST(request: NextRequest) {
           success: false,
           code: data.code,
           message:
-            messages[data.code] || "Registration failed.",
+            messages[data.code] ||
+            "Registration and check-in failed.",
         },
-        { status: 409, headers }
+        {
+          status: data.code === "ACCESS_DENIED" ? 403 : 409,
+          headers,
+        }
       );
+    }
+
+    if (data.checked_in !== true) {
+      throw new Error("Check-in confirmation unavailable");
     }
 
     return NextResponse.json(
       {
         success: true,
-        message: "Walk-in registration successful.",
+        message: "Registration and check-in successful.",
         registrationNumber: data.registration_number,
         passUrl: `/pass/${data.qr_token}`,
+        checkedIn: true,
+        checkedInAt: data.checked_in_at,
       },
       { status: 201, headers }
     );
@@ -113,7 +136,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        message: "Unable to complete registration.",
+        message: "Unable to confirm registration and check-in.",
       },
       { status: 500, headers }
     );

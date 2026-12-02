@@ -3361,3 +3361,72 @@
     width: 100%;
   }
 }
+/* ========================================
+   WALK-IN AUTOMATIC CHECK-IN
+======================================== */
+
+.walkin-confirmation {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  padding: 22px;
+  margin: 20px 0;
+  background: rgba(34, 197, 94, 0.06);
+  border: 1px solid rgba(34, 197, 94, 0.22);
+  border-radius: 14px;
+  text-align: left;
+}
+
+.walkin-confirmation > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e2e8f0;
+  font-size: 15px;
+}
+
+.walkin-confirmation svg {
+  flex-shrink: 0;
+  color: #22c55e;
+}
+
+.walkin-auto-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  margin: 18px 0;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  background: rgba(34, 197, 94, 0.07);
+  border-radius: 10px;
+  color: #4ade80;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.walkin-auto-note svg {
+  flex-shrink: 0;
+}
+
+.walkin-checkin-time {
+  color: #94a3b8;
+  font-size: 14px;
+  margin: 12px 0 22px;
+}
+
+@media (max-width: 600px) {
+  .walkin-confirmation {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .walkin-confirmation > div {
+    font-size: 13px;
+  }
+
+  .walkin-auto-note {
+    font-size: 12px;
+    padding: 12px;
+  }
+}

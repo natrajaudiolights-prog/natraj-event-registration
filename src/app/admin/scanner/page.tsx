@@ -29,7 +29,7 @@ async function ScannerContent() {
       <header className="scanner-header">
 
         <Image
-          src="/logos/natraj-logo.png"
+          src="/logos/natraj-logo.webp"
           alt="Natraj Audio & Lights"
           width={180}
           height={70}

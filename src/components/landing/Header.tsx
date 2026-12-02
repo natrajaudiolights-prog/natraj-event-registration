@@ -13,7 +13,7 @@ export default function Header() {
           aria-label="Event home"
         >
           <Image
-            src="/logos/natraj-logo.png"
+            src="/logos/natraj-logo.webp"
             alt="Natraj Audio & Lights"
             width={200}
             height={90}
@@ -23,7 +23,7 @@ export default function Header() {
           <span className="brand-divider" />
 
           <Image
-            src="/logos/audiotrack-logo.png"
+            src="/logos/audiotrack-logo.webp"
             alt="Audiotrack Professional"
             width={220}
             height={90}

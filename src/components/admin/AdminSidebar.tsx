@@ -69,7 +69,7 @@ export default function AdminSidebar() {
       <div className="dashboard-sidebar-brand">
 
         <Image
-          src="/logos/natraj-logo.png"
+          src="/logos/natraj-logo.webp"
           alt="Natraj Audio & Lights"
           width={190}
           height={80}

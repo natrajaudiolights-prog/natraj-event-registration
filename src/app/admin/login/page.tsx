@@ -35,7 +35,7 @@ export default function AdminLoginPage() {
         <div className="admin-login-brand">
 
           <Image
-            src="/logos/natraj-logo.png"
+            src="/logos/natraj-logo.webp"
             alt="Natraj Audio & Lights"
             width={220}
             height={100}

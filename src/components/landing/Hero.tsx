@@ -18,7 +18,7 @@ export default function Hero() {
 
       <div className="hero-background">
         <Image
-          src="/images/hero.webp"
+          src="/images/hero-optimized.webp"
           alt="Conceptual professional outdoor audio demonstration"
           fill
           preload

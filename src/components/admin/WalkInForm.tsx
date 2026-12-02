@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import type { FormEvent } from "react";
 
 import {
@@ -10,7 +10,7 @@ import {
   LoaderCircle,
   Ticket,
   RotateCcw,
-  ScanQrCode,
+  ShieldCheck,
 } from "lucide-react";
 
 import { businessTypes } from "@/lib/validation";
@@ -18,11 +18,14 @@ import { businessTypes } from "@/lib/validation";
 type RegistrationResult = {
   registrationNumber: string;
   passUrl: string;
+  checkedIn: boolean;
+  checkedInAt?: string;
 };
 
 export default function WalkInForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const submittingRef = useRef(false);
 
   const [result, setResult] =
     useState<RegistrationResult | null>(null);
@@ -32,12 +35,13 @@ export default function WalkInForm() {
   ) {
     event.preventDefault();
 
-    if (loading) return;
-
-    setLoading(true);
-    setError("");
+    if (submittingRef.current) return;
 
     const form = new FormData(event.currentTarget);
+
+    submittingRef.current = true;
+    setLoading(true);
+    setError("");
 
     const payload = {
       full_name: String(form.get("full_name") || ""),
@@ -50,8 +54,10 @@ export default function WalkInForm() {
       equipment_interest: String(
         form.get("equipment_interest") || ""
       ),
-      privacy_consent: form.get("privacy_consent") === "on",
-      marketing_consent: form.get("marketing_consent") === "on",
+      privacy_consent:
+        form.get("privacy_consent") === "on",
+      marketing_consent:
+        form.get("marketing_consent") === "on",
     };
 
     try {
@@ -79,16 +85,20 @@ export default function WalkInForm() {
 
       if (
         typeof data.passUrl !== "string" ||
-        !/^\/pass\/[0-9a-f-]{36}$/i.test(data.passUrl)
+        !/^\/pass\/[0-9a-f-]{36}$/i.test(data.passUrl) ||
+        typeof data.registrationNumber !== "string" ||
+        data.checkedIn !== true
       ) {
         throw new Error(
-          "Registration saved, but pass link is unavailable. Contact admin."
+          "Unable to verify confirmation. Please check the admin dashboard before retrying."
         );
       }
 
       setResult({
         registrationNumber: data.registrationNumber,
         passUrl: data.passUrl,
+        checkedIn: true,
+        checkedInAt: data.checkedInAt,
       });
 
     } catch (err) {
@@ -97,8 +107,8 @@ export default function WalkInForm() {
           ? err.message
           : "Something went wrong."
       );
-
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   }
@@ -109,14 +119,55 @@ export default function WalkInForm() {
 
         <CircleCheck size={70} />
 
-        <h2>Registration Successful</h2>
+        <h2>Registration & Check-in Successful</h2>
 
-        <p>Walk-in attendee registered successfully.</p>
+        <p>
+          Attendee registration and attendance
+          confirmed successfully.
+        </p>
 
         <div className="walkin-registration-id">
           <small>REGISTRATION NUMBER</small>
           <strong>{result.registrationNumber}</strong>
         </div>
+
+        <div className="walkin-confirmation">
+
+          <div>
+            <CircleCheck size={20} />
+            Registration Confirmed
+          </div>
+
+          <div>
+            <CircleCheck size={20} />
+            Attendance Confirmed
+          </div>
+
+          <div>
+            <CircleCheck size={20} />
+            Digital QR Pass Generated
+          </div>
+
+          <div>
+            <CircleCheck size={20} />
+            Check-in History Saved
+          </div>
+
+        </div>
+
+        {result.checkedInAt && (
+          <p className="walkin-checkin-time">
+            Check-in Time:{" "}
+            {new Date(result.checkedInAt).toLocaleString(
+              "en-IN",
+              {
+                timeZone: "Asia/Kolkata",
+                dateStyle: "medium",
+                timeStyle: "short",
+              }
+            )}
+          </p>
+        )}
 
         <a
           href={result.passUrl}
@@ -128,25 +179,22 @@ export default function WalkInForm() {
           View Digital QR Pass
         </a>
 
-        <a
-          href="/admin/scanner"
-          className="walkin-secondary"
-        >
-          <ScanQrCode size={18} />
-          Open QR Scanner
-        </a>
-
         <button
+          type="button"
           className="walkin-secondary"
-          onClick={() => setResult(null)}
+          onClick={() => {
+            setResult(null);
+            setError("");
+          }}
         >
           <RotateCcw size={18} />
           Register Next Attendee
         </button>
 
-        <small>
-          Registration completed. Gate check-in is still pending.
-        </small>
+        <div className="walkin-auto-note">
+          <ShieldCheck size={20} />
+          No additional QR scan required.
+        </div>
 
       </section>
     );
@@ -158,6 +206,12 @@ export default function WalkInForm() {
       <div className="walkin-card-heading">
         <UserPlus size={25} />
         <h2>Attendee Information</h2>
+      </div>
+
+      <div className="walkin-auto-note">
+        <ShieldCheck size={22} />
+        Registration and attendance will be
+        confirmed together.
       </div>
 
       <form onSubmit={handleSubmit}>
@@ -206,7 +260,9 @@ export default function WalkInForm() {
                 defaultValue=""
                 required
               >
-                <option value="">Select business type</option>
+                <option value="">
+                  Select business type
+                </option>
 
                 {businessTypes.map((type) => (
                   <option key={type} value={type}>
@@ -306,12 +362,13 @@ export default function WalkInForm() {
                 className="admin-spinner"
               />
             ) : (
-              <UserPlus size={20} />
+              <ShieldCheck size={22} />
             )}
 
             {loading
-              ? "Registering..."
-              : "Register Attendee"}
+              ? "Confirming Registration & Check-in..."
+              : "Register & Check In"}
+
           </button>
 
         </fieldset>

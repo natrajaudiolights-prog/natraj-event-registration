@@ -108,7 +108,7 @@ async function PassContent({ params }: PageProps) {
           <div className="pass-brand-header">
 
             <Image
-              src="/logos/natraj-logo.png"
+              src="/logos/natraj-logo.webp"
               alt="Natraj Audio & Lights"
               width={160}
               height={75}
@@ -118,7 +118,7 @@ async function PassContent({ params }: PageProps) {
             <span />
 
             <Image
-              src="/logos/audiotrack-logo.png"
+              src="/logos/audiotrack-logo.webp"
               alt="Audiotrack Professional"
               width={170}
               height={75}

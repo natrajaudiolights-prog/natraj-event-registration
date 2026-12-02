@@ -237,7 +237,7 @@ export default function EventReport() {
           <div className="report-brand-logos">
 
             <Image
-              src="/logos/natraj-logo.png"
+              src="/logos/natraj-logo.webp"
               alt="Natraj Audio & Lights"
               width={150}
               height={70}
