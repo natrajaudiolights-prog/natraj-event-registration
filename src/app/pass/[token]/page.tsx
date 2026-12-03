@@ -42,7 +42,6 @@ async function PassContent({ params }: PageProps) {
   if (!pass || pass.status !== "confirmed") {
     return (
       <main className="pass-invalid-page">
-
         <CircleAlert size={55} />
 
         <h1>Invalid Entry Pass</h1>
@@ -56,10 +55,7 @@ async function PassContent({ params }: PageProps) {
           आयोजकांशी संपर्क: 9890730060
         </a>
 
-        <Link href="/">
-          मुख्य पृष्ठावर जा
-        </Link>
-
+        <Link href="/">मुख्य पृष्ठावर जा</Link>
       </main>
     );
   }
@@ -79,7 +75,6 @@ async function PassContent({ params }: PageProps) {
 
   return (
     <main className="digital-pass-page">
-
       <div className="digital-pass-container">
 
         <Link href="/" className="pass-back-link">
@@ -88,25 +83,25 @@ async function PassContent({ params }: PageProps) {
         </Link>
 
         <div className="pass-success">
-
           <div className="pass-success-icon">
             <CircleCheck size={40} />
           </div>
 
           <h1>REGISTRATION CONFIRMED</h1>
 
-          <p>
-            आपली नोंदणी यशस्वी झाली आहे!
-          </p>
-
+          <p>आपली नोंदणी यशस्वी झाली आहे!</p>
         </div>
 
-        <article className="digital-entry-pass">
+        <PassActions variant="notice" />
+
+        <article
+  id="digital-entry-pass"
+  className="digital-entry-pass"
+>
 
           <div className="pass-top-line" />
 
           <div className="pass-brand-header">
-
             <Image
               src="/logos/natraj-logo.webp"
               alt="Natraj Audio & Lights"
@@ -124,7 +119,6 @@ async function PassContent({ params }: PageProps) {
               height={75}
               className="pass-audiotrack-logo"
             />
-
           </div>
 
           <div className="pass-event-heading">
@@ -200,12 +194,11 @@ async function PassContent({ params }: PageProps) {
 
             <h3>SCAN AT ENTRY GATE</h3>
 
-            <p>
-              प्रवेशासाठी हा QR Code दाखवा.
-            </p>
+            <p>प्रवेशासाठी हा QR Code दाखवा.</p>
 
             <div className="pass-status-label">
               <Ticket size={16} />
+
               {pass.checked_in
                 ? "ALREADY CHECKED IN"
                 : "VALID ENTRY PASS"}
@@ -215,21 +208,21 @@ async function PassContent({ params }: PageProps) {
 
           <div className="pass-venue-section">
 
-  <div>
-    <MapPin size={18} />
+            <div>
+              <MapPin size={18} />
 
-    <span>
-      साई सम्राट लॉन्स,
-      रहिमतपूर रोड, कोडोली, सातारा
-    </span>
-  </div>
+              <span>
+                साई सम्राट लॉन्स,
+                रहिमतपूर रोड, कोडोली, सातारा
+              </span>
+            </div>
 
-  <div>
-    <Phone size={18} />
-    9890730060
-  </div>
+            <div>
+              <Phone size={18} />
+              9890730060
+            </div>
 
-</div>
+          </div>
 
           <div className="pass-brand-footer">
 
@@ -252,7 +245,6 @@ async function PassContent({ params }: PageProps) {
         <PassActions />
 
       </div>
-
     </main>
   );
 }
@@ -261,7 +253,7 @@ export default function PassPage({ params }: PageProps) {
   return (
     <Suspense
       fallback={
-        <main className="pass-loading">
+        <main className="pass-invalid-page">
           <div className="pass-loader" />
           आपला प्रवेश पास तयार होत आहे...
         </main>
