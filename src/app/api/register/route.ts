@@ -3,7 +3,6 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { registrationSchema } from "@/lib/validation";
 import { normalizeCampaignSource } from "@/lib/campaigns";
-import { verifyTurnstile } from "@/lib/security/verify-turnstile";
 
 function jsonResponse(
   data: Record<string, unknown>,
@@ -47,11 +46,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const input = body as Record<string, unknown>;
-
-    // REGISTRATION VALIDATION
-
-    const parsed = registrationSchema.safeParse(input);
+    const parsed = registrationSchema.safeParse(body);
 
     if (!parsed.success) {
       return jsonResponse(
@@ -64,26 +59,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // CLOUDFLARE SECURITY VERIFICATION
-
-    const securityVerified = await verifyTurnstile(
-      input.turnstile_token
-    );
-
-    if (!securityVerified) {
-      return jsonResponse(
-        {
-          success: false,
-          code: "SECURITY_VERIFICATION_FAILED",
-          message:
-            "Security Verification अयशस्वी झाले. कृपया पुन्हा प्रयत्न करा.",
-        },
-        403
-      );
-    }
-
-    // SUPABASE DATABASE
-
     const supabase = createAdminClient();
 
     const { data, error } = await supabase.rpc(
@@ -91,7 +66,6 @@ export async function POST(request: Request) {
       {
         p_data: {
           ...parsed.data,
-
           registration_source: normalizeCampaignSource(
             parsed.data.registration_source
           ),
@@ -113,8 +87,6 @@ export async function POST(request: Request) {
         500
       );
     }
-
-    // REGISTRATION ERROR HANDLING
 
     if (!data?.success) {
       const messages: Record<string, string> = {
@@ -142,8 +114,6 @@ export async function POST(request: Request) {
         409
       );
     }
-
-    // SUCCESSFUL REGISTRATION
 
     return jsonResponse(
       {

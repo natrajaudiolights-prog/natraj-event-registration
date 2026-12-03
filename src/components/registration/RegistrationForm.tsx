@@ -21,9 +21,6 @@ import {
   registrationSchema,
 } from "@/lib/validation";
 
-import TurnstileVerification from
-  "@/components/security/TurnstileVerification";
-
 export default function RegistrationForm() {
 
   const router = useRouter();
@@ -31,21 +28,7 @@ export default function RegistrationForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const [securityToken, setSecurityToken] =
-    useState("");
-
-  const [securityResetKey, setSecurityResetKey] =
-    useState(0);
-
-  const [securityError, setSecurityError] =
-    useState("");
-
   const submittingRef = useRef(false);
-
-  function resetSecurity() {
-    setSecurityToken("");
-    setSecurityResetKey((previous) => previous + 1);
-  }
 
   async function handleSubmit(
     e: FormEvent<HTMLFormElement>
@@ -122,15 +105,6 @@ export default function RegistrationForm() {
       return;
     }
 
-    if (!securityToken) {
-
-      setError(
-        "कृपया Security Verification पूर्ण करा."
-      );
-
-      return;
-    }
-
     submittingRef.current = true;
 
     setLoading(true);
@@ -146,10 +120,7 @@ export default function RegistrationForm() {
           "Content-Type": "application/json",
         },
 
-        body: JSON.stringify({
-          ...validation.data,
-          turnstile_token: securityToken,
-        }),
+        body: JSON.stringify(validation.data),
       });
 
       const result = await response.json();
@@ -191,7 +162,6 @@ export default function RegistrationForm() {
     } finally {
 
       if (!registrationCompleted) {
-        resetSecurity();
         submittingRef.current = false;
         setLoading(false);
       }
@@ -459,64 +429,6 @@ export default function RegistrationForm() {
 
         </div>
 
-        {/* CLOUDFLARE SECURITY */}
-
-        <TurnstileVerification
-
-          resetKey={securityResetKey}
-
-          onVerify={(token) => {
-
-            setSecurityToken(token);
-
-            setSecurityError("");
-
-          }}
-
-          onExpire={() => {
-
-            setSecurityToken("");
-
-            setSecurityError(
-              "Security Verification कालबाह्य झाले आहे."
-            );
-
-          }}
-
-          onError={() => {
-
-            setSecurityToken("");
-
-            setSecurityError(
-              "Security Verification पूर्ण झाले नाही."
-            );
-
-          }}
-
-        />
-
-        {securityError && (
-
-          <div className="registration-error" role="alert">
-
-            <CircleAlert size={20} />
-
-            <span>{securityError}</span>
-
-            <button
-              type="button"
-              onClick={() => {
-                setSecurityError("");
-                resetSecurity();
-              }}
-            >
-              Retry
-            </button>
-
-          </div>
-
-        )}
-
         {/* REGISTRATION ERROR */}
 
         {error && (
@@ -535,7 +447,7 @@ export default function RegistrationForm() {
 
         <button
           type="submit"
-          disabled={loading || !securityToken}
+          disabled={loading}
           className="registration-submit"
         >
 
