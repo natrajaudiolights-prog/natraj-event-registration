@@ -10,6 +10,7 @@ export const businessTypes = [
 ] as const;
 
 export const registrationSchema = z.object({
+
   full_name: z
     .string()
     .trim()
@@ -42,8 +43,10 @@ export const registrationSchema = z.object({
   taluka: z
     .string()
     .trim()
-    .min(2, "तालुका लिहा.")
-    .max(100),
+    .max(100)
+    .optional()
+    .default("")
+    .transform((value) => value || "Not Specified"),
 
   district: z
     .string()
@@ -71,6 +74,7 @@ export const registrationSchema = z.object({
     .boolean()
     .optional()
     .default(false),
+
 });
 
 export type RegistrationInput = z.infer<

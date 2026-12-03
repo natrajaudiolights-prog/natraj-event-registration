@@ -2723,3 +2723,463 @@ a {
   font-size: 12px;
   cursor: pointer;
 }
+/* =========================================
+   MOBILE FIRST REGISTRATION EXPERIENCE
+========================================= */
+
+.mobile-registration-intro {
+  display: none;
+}
+
+#registration-form {
+  scroll-margin-top: 100px;
+}
+
+.event-header .header-register {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 44px;
+  font-family: var(--font-baloo), sans-serif;
+}
+
+@media (max-width: 768px) {
+
+  /* TOP HEADER */
+
+  .event-header {
+    position: sticky !important;
+    top: 0;
+    z-index: 100;
+    background: #040810;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .event-header .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 68px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .event-header .header-brands {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .event-header .natraj-logo {
+    width: clamp(65px, 20vw, 100px);
+    height: auto;
+    object-fit: contain;
+  }
+
+  .event-header .audiotrack-logo {
+    width: clamp(65px, 20vw, 100px);
+    height: auto;
+    object-fit: contain;
+  }
+
+  .event-header .brand-divider {
+    height: 26px;
+    flex-shrink: 0;
+  }
+
+  .event-header .header-register {
+    display: inline-flex !important;
+    visibility: visible !important;
+    background: #00c8ff;
+    color: #040810;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    gap: 5px;
+    min-height: 44px;
+  }
+
+  .header-register-arrow {
+    display: none;
+  }
+
+  /* REGISTRATION PAGE */
+
+  .registration-page {
+    padding-top: 16px !important;
+  }
+
+  .registration-page .registration-back {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  .mobile-registration-intro {
+    display: block;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .mobile-registration-intro > span {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #00c8ff;
+  }
+
+  .mobile-registration-intro h1 {
+    margin: 5px 0;
+    font-size: 32px;
+    line-height: 1.4;
+    color: #ffffff;
+  }
+
+  .mobile-registration-intro p {
+    font-size: 15px;
+    color: #ffc66d;
+  }
+
+  .mobile-event-summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: #a0aec0;
+    margin-top: 12px;
+  }
+
+  .registration-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px;
+  }
+
+  .registration-panel {
+    order: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 20px 16px !important;
+    border-radius: 16px;
+  }
+
+  .registration-event-info {
+    order: 2;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .registration-panel-heading {
+    margin-bottom: 20px !important;
+  }
+
+  .registration-panel-heading h2 {
+    font-size: 23px !important;
+    line-height: 1.4;
+  }
+
+  .registration-panel-heading p {
+    font-size: 14px !important;
+    line-height: 1.6;
+  }
+
+  .registration-form fieldset {
+    min-width: 0;
+  }
+
+  .registration-form input:not([type="checkbox"]),
+  .registration-form select,
+  .registration-form textarea {
+    font-size: 16px !important;
+    min-height: 48px;
+  }
+
+  .registration-form .form-field {
+    margin-bottom: 14px;
+  }
+
+  .registration-form .consent-label {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .registration-submit {
+    min-height: 54px;
+    width: 100%;
+    font-size: 16px !important;
+  }
+
+  #registration-form {
+    scroll-margin-top: 85px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .event-header .header-inner {
+    gap: 6px;
+  }
+
+  .event-header .header-brands {
+    gap: 5px;
+  }
+
+  .event-header .header-register {
+    padding: 9px;
+    font-size: 13px;
+  }
+
+  .event-header .header-register svg {
+    width: 15px;
+  }
+
+}
+/* =========================================
+   SIMPLE MOBILE REGISTRATION FORM
+========================================= */
+
+.simple-registration-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.simple-form-instruction {
+  color: #a0aec0;
+  font-size: 13px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.simple-registration-form .form-field {
+  margin-bottom: 16px;
+}
+
+.simple-registration-form .form-field label {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 7px;
+  color: #f1f5f9;
+}
+
+.simple-registration-form input:not([type="checkbox"]),
+.simple-registration-form select {
+  min-height: 50px;
+  font-size: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.simple-registration-form .input-wrapper {
+  min-width: 0;
+}
+
+.simple-registration-form .input-wrapper svg {
+  flex-shrink: 0;
+}
+
+.simple-registration-form select {
+  cursor: pointer;
+}
+
+.simple-registration-form input[aria-invalid="true"],
+.simple-registration-form select[aria-invalid="true"] {
+  border-color: #f87171;
+}
+
+.simple-field-error {
+  color: #fca5a5;
+  font-size: 13px;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+/* OPTIONAL FIELDS */
+
+.optional-registration {
+  margin: 20px 0;
+  border: 1px solid rgba(0, 200, 255, 0.2);
+  background: rgba(0, 200, 255, 0.035);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.optional-registration summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  cursor: pointer;
+  color: #00c8ff;
+  font-size: 14px;
+  font-weight: 500;
+  list-style: none;
+  min-height: 50px;
+}
+
+.optional-registration summary::-webkit-details-marker {
+  display: none;
+}
+
+.optional-registration summary span {
+  flex: 1;
+}
+
+.optional-chevron {
+  transition: transform 0.2s ease;
+}
+
+.optional-registration[open] .optional-chevron {
+  transform: rotate(180deg);
+}
+
+.optional-registration-content {
+  padding: 5px 15px 0;
+}
+
+/* CONSENT */
+
+.simple-registration-form .simple-consent {
+  padding: 15px;
+  margin: 18px 0;
+  border-radius: 12px;
+}
+
+.simple-registration-form .consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.simple-registration-form .consent-label input {
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  margin-top: 3px;
+  accent-color: #00c8ff;
+}
+
+.simple-privacy-link {
+  display: inline-block;
+  margin: 5px 0 15px 29px;
+  color: #00c8ff;
+  text-decoration: underline;
+  font-size: 13px;
+}
+
+/* SUBMIT BUTTON */
+
+.simple-registration-form .registration-submit {
+  width: 100%;
+  min-height: 56px;
+  font-size: 18px;
+  font-weight: 600;
+  gap: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: 10px;
+}
+
+.simple-registration-form .form-bottom-note {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+
+  .simple-registration-form .form-field {
+    margin-bottom: 15px;
+  }
+
+  .simple-registration-form .form-field label {
+    font-size: 14px;
+  }
+
+  .simple-registration-form .registration-submit {
+    font-size: 17px !important;
+  }
+
+  .simple-registration-form .simple-consent {
+    padding: 12px;
+  }
+
+}
+/* Compact Mobile Registration Layout */
+
+@media (max-width: 768px) {
+
+  .registration-page {
+    padding-top: 10px !important;
+  }
+
+  .registration-page .registration-back {
+    margin-bottom: 8px !important;
+  }
+
+  .mobile-registration-intro {
+    margin-bottom: 12px;
+  }
+
+  .mobile-registration-intro h1 {
+    font-size: 28px;
+    margin: 2px 0;
+  }
+
+  .mobile-registration-intro p {
+    margin: 2px 0;
+  }
+
+  .mobile-event-summary {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+
+  .registration-panel {
+    padding: 16px !important;
+  }
+
+  .registration-ticket-icon {
+    display: none !important;
+  }
+
+  .registration-panel-heading {
+    margin-bottom: 12px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .registration-panel-heading h2 {
+    font-size: 22px !important;
+    margin: 0 0 4px !important;
+  }
+
+  .registration-panel-heading p {
+    font-size: 13px !important;
+    margin: 0 !important;
+  }
+
+  .simple-form-instruction {
+    margin-bottom: 12px;
+    font-size: 12px;
+  }
+
+  .simple-registration-form .form-field {
+    margin-bottom: 12px;
+  }
+
+}

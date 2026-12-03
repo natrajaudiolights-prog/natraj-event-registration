@@ -10,10 +10,10 @@ import {
   Building2,
   MapPin,
   Ticket,
-  ShieldCheck,
   LoaderCircle,
   CircleAlert,
-  ArrowUpRight,
+  ArrowRight,
+  ChevronDown,
 } from "lucide-react";
 
 import {
@@ -21,14 +21,38 @@ import {
   registrationSchema,
 } from "@/lib/validation";
 
+const businessLabels: Record<
+  (typeof businessTypes)[number],
+  string
+> = {
+  "DJ Owner": "डीजे व्यावसायिक",
+  "Sound System Owner": "साउंड सिस्टीम व्यावसायिक",
+  "Event Organizer": "इव्हेंट आयोजक",
+  "Audio Dealer": "ऑडिओ उपकरण विक्रेता",
+  "Sound Engineer": "साउंड इंजिनिअर",
+  Other: "इतर",
+};
+
 export default function RegistrationForm() {
 
   const router = useRouter();
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [mobile, setMobile] = useState("");
+
+  const [fieldErrors, setFieldErrors] =
+    useState<Record<string, string>>({});
 
   const submittingRef = useRef(false);
+
+  function clearFieldError(name: string) {
+    setFieldErrors((previous) => {
+      const next = { ...previous };
+      delete next[name];
+      return next;
+    });
+  }
 
   async function handleSubmit(
     e: FormEvent<HTMLFormElement>
@@ -39,8 +63,10 @@ export default function RegistrationForm() {
     if (submittingRef.current) return;
 
     setError("");
+    setFieldErrors({});
 
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
 
     const params = new URLSearchParams(
       window.location.search
@@ -75,9 +101,7 @@ export default function RegistrationForm() {
         formData.get("district") || ""
       ),
 
-      equipment_interest: String(
-        formData.get("equipment_interest") || ""
-      ),
+      equipment_interest: "",
 
       registration_source: (
         params.get("source") ||
@@ -97,16 +121,41 @@ export default function RegistrationForm() {
 
     if (!validation.success) {
 
-      setError(
-        validation.error.issues[0]?.message ||
-        "कृपया योग्य माहिती भरा."
+      const errors: Record<string, string> = {};
+
+      for (const issue of validation.error.issues) {
+
+        const field = String(issue.path[0]);
+
+        errors[field] =
+          field === "business_type"
+            ? "कृपया व्यवसायाचा प्रकार निवडा."
+            : field === "privacy_consent"
+              ? "कृपया गोपनीयता धोरणास संमती द्या."
+              : issue.message;
+      }
+
+      setFieldErrors(errors);
+
+      const firstField = Object.keys(errors)[0];
+
+      const element = form.elements.namedItem(
+        firstField
       );
+
+      if (element instanceof HTMLElement) {
+
+        const details = element.closest("details");
+
+        if (details) details.open = true;
+
+        element.focus();
+      }
 
       return;
     }
 
     submittingRef.current = true;
-
     setLoading(true);
 
     let registrationCompleted = false;
@@ -129,7 +178,7 @@ export default function RegistrationForm() {
 
         setError(
           result.message ||
-          "नोंदणी करताना समस्या आली. पुन्हा प्रयत्न करा."
+          "नोंदणी करता आली नाही. पुन्हा प्रयत्न करा."
         );
 
         return;
@@ -156,7 +205,7 @@ export default function RegistrationForm() {
     } catch {
 
       setError(
-        "Internet Connection तपासा किंवा आयोजकांशी संपर्क साधा."
+        "इंटरनेट कनेक्शन तपासा किंवा आयोजकांशी संपर्क साधा."
       );
 
     } finally {
@@ -169,18 +218,34 @@ export default function RegistrationForm() {
     }
   }
 
+  function fieldError(name: string) {
+
+    return fieldErrors[name] ? (
+      <p
+        id={`${name}-error`}
+        className="simple-field-error"
+        role="alert"
+      >
+        {fieldErrors[name]}
+      </p>
+    ) : null;
+  }
+
   return (
+
     <form
-      className="registration-form"
+      className="registration-form simple-registration-form"
       onSubmit={handleSubmit}
+      noValidate
     >
 
       <fieldset disabled={loading}>
 
-        <div className="form-section-heading">
-          <UserRound size={22} />
-          <h2>वैयक्तिक माहिती</h2>
-        </div>
+        <p className="simple-form-instruction">
+          * चिन्ह असलेली माहिती भरणे आवश्यक आहे.
+        </p>
+
+        {/* FULL NAME */}
 
         <div className="form-field">
 
@@ -197,14 +262,26 @@ export default function RegistrationForm() {
               name="full_name"
               placeholder="तुमचे संपूर्ण नाव"
               autoComplete="name"
-              minLength={2}
               maxLength={100}
               required
+              aria-invalid={!!fieldErrors.full_name}
+              aria-describedby={
+                fieldErrors.full_name
+                  ? "full_name-error"
+                  : undefined
+              }
+              onChange={() =>
+                clearFieldError("full_name")
+              }
             />
 
           </div>
 
+          {fieldError("full_name")}
+
         </div>
+
+        {/* MOBILE NUMBER */}
 
         <div className="form-field">
 
@@ -227,37 +304,34 @@ export default function RegistrationForm() {
               inputMode="numeric"
               autoComplete="tel-national"
               placeholder="10 अंकी मोबाइल नंबर"
-              pattern="[6-9][0-9]{9}"
+              value={mobile}
               maxLength={10}
               required
+              aria-invalid={!!fieldErrors.mobile}
+              aria-describedby={
+                fieldErrors.mobile
+                  ? "mobile-error"
+                  : undefined
+              }
+              onChange={(e) => {
+
+                setMobile(
+                  e.target.value
+                    .replace(/\D/g, "")
+                    .slice(0, 10)
+                );
+
+                clearFieldError("mobile");
+              }}
             />
 
           </div>
 
-        </div>
-
-        <div className="form-section-heading">
-
-          <Building2 size={22} />
-
-          <h2>व्यवसायाची माहिती</h2>
+          {fieldError("mobile")}
 
         </div>
 
-        <div className="form-field">
-
-          <label htmlFor="business_name">
-            व्यवसायाचे नाव
-          </label>
-
-          <input
-            id="business_name"
-            name="business_name"
-            placeholder="Business / Company Name"
-            maxLength={150}
-          />
-
-        </div>
+        {/* BUSINESS TYPE */}
 
         <div className="form-field">
 
@@ -270,31 +344,36 @@ export default function RegistrationForm() {
             name="business_type"
             defaultValue=""
             required
+            aria-invalid={!!fieldErrors.business_type}
+            aria-describedby={
+              fieldErrors.business_type
+                ? "business_type-error"
+                : undefined
+            }
+            onChange={() =>
+              clearFieldError("business_type")
+            }
           >
 
             <option value="" disabled>
-              व्यवसाय निवडा
+              तुमचा व्यवसाय निवडा
             </option>
 
             {businessTypes.map((type) => (
 
               <option key={type} value={type}>
-                {type}
+                {businessLabels[type]}
               </option>
 
             ))}
 
           </select>
 
-        </div>
-
-        <div className="form-section-heading">
-
-          <MapPin size={22} />
-
-          <h2>पत्ता</h2>
+          {fieldError("business_type")}
 
         </div>
+
+        {/* CITY */}
 
         <div className="form-field">
 
@@ -302,98 +381,136 @@ export default function RegistrationForm() {
             गाव / शहर *
           </label>
 
-          <input
-            id="city"
-            name="city"
-            placeholder="गाव किंवा शहर"
-            minLength={2}
-            maxLength={100}
-            required
-          />
+          <div className="input-wrapper">
 
-        </div>
-
-        <div className="form-grid">
-
-          <div className="form-field">
-
-            <label htmlFor="taluka">
-              तालुका *
-            </label>
+            <MapPin size={19} />
 
             <input
-              id="taluka"
-              name="taluka"
-              placeholder="तालुका"
-              minLength={2}
+              id="city"
+              name="city"
+              placeholder="तुमचे गाव किंवा शहर"
               maxLength={100}
               required
+              aria-invalid={!!fieldErrors.city}
+              aria-describedby={
+                fieldErrors.city
+                  ? "city-error"
+                  : undefined
+              }
+              onChange={() =>
+                clearFieldError("city")
+              }
             />
 
           </div>
 
-          <div className="form-field">
+          {fieldError("city")}
 
-            <label htmlFor="district">
-              जिल्हा *
-            </label>
+        </div>
+
+        {/* DISTRICT */}
+
+        <div className="form-field">
+
+          <label htmlFor="district">
+            जिल्हा *
+          </label>
+
+          <div className="input-wrapper">
+
+            <MapPin size={19} />
 
             <input
               id="district"
               name="district"
-              placeholder="जिल्हा"
-              minLength={2}
+              placeholder="उदा. सातारा"
               maxLength={100}
               required
+              aria-invalid={!!fieldErrors.district}
+              aria-describedby={
+                fieldErrors.district
+                  ? "district-error"
+                  : undefined
+              }
+              onChange={() =>
+                clearFieldError("district")
+              }
             />
 
           </div>
 
-        </div>
-
-        <div className="form-field">
-
-          <label htmlFor="equipment_interest">
-            कोणत्या Audio Equipment मध्ये रुची आहे?
-          </label>
-
-          <textarea
-            id="equipment_interest"
-            name="equipment_interest"
-            placeholder="Speakers, Amplifiers, Subwoofers..."
-            rows={3}
-            maxLength={500}
-          />
+          {fieldError("district")}
 
         </div>
 
-        {/* PRIVACY AND CONSENT */}
+        {/* OPTIONAL INFORMATION */}
 
-        <div className="consent-section">
+        <details className="optional-registration">
 
-          <div className="privacy-heading">
+          <summary>
 
-            <ShieldCheck size={21} />
+            <Building2 size={19} />
 
-            <strong>Privacy & Consent</strong>
+            <span>
+              अतिरिक्त माहिती (ऐच्छिक)
+            </span>
+
+            <ChevronDown
+              size={19}
+              className="optional-chevron"
+            />
+
+          </summary>
+
+          <div className="optional-registration-content">
+
+            <div className="form-field">
+
+              <label htmlFor="business_name">
+                व्यवसायाचे नाव
+              </label>
+
+              <input
+                id="business_name"
+                name="business_name"
+                placeholder="तुमच्या व्यवसायाचे नाव"
+                maxLength={150}
+                onChange={() =>
+                  clearFieldError("business_name")
+                }
+              />
+
+              {fieldError("business_name")}
+
+            </div>
+
+            <div className="form-field">
+
+              <label htmlFor="taluka">
+                तालुका
+              </label>
+
+              <input
+                id="taluka"
+                name="taluka"
+                placeholder="तुमचा तालुका"
+                maxLength={100}
+                onChange={() =>
+                  clearFieldError("taluka")
+                }
+              />
+
+              {fieldError("taluka")}
+
+            </div>
 
           </div>
 
-          <p className="registration-privacy-note">
+        </details>
 
-            नोंदणी करण्यापूर्वी आमचे{" "}
+        {/* CONSENT */}
 
-            <a
-              href="/privacy"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              गोपनीयता धोरण (Privacy Policy)
-            </a>
-
-            {" "}वाचा.
-
-          </p>
+        <div className="consent-section simple-consent">
 
           <label className="consent-label">
 
@@ -401,16 +518,37 @@ export default function RegistrationForm() {
               type="checkbox"
               name="privacy_consent"
               required
+              aria-invalid={
+                !!fieldErrors.privacy_consent
+              }
+              aria-describedby={
+                fieldErrors.privacy_consent
+                  ? "privacy_consent-error"
+                  : undefined
+              }
+              onChange={() =>
+                clearFieldError("privacy_consent")
+              }
             />
 
             <span>
-              मी गोपनीयता धोरण वाचले असून,
-              कार्यक्रमाची नोंदणी, प्रवेश पास आणि
-              कार्यक्रमासंबंधित संपर्कासाठी आयोजकांना
-              माझी माहिती वापरण्यास मी संमती देतो. *
+              नोंदणी, प्रवेश पास आणि कार्यक्रमासंबंधी
+              संपर्कासाठी माझी माहिती वापरण्यास
+              मी सहमत आहे. *
             </span>
 
           </label>
+
+          <a
+            href="/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="simple-privacy-link"
+          >
+            गोपनीयता धोरण वाचा
+          </a>
+
+          {fieldError("privacy_consent")}
 
           <label className="consent-label">
 
@@ -420,20 +558,22 @@ export default function RegistrationForm() {
             />
 
             <span>
-              भविष्यातील Products, Offers आणि
-              कार्यक्रमांची माहिती मिळण्यास माझी
-              संमती आहे. (Optional)
+              भविष्यातील ऑफर्स व कार्यक्रमांची
+              माहिती मिळावी. (ऐच्छिक)
             </span>
 
           </label>
 
         </div>
 
-        {/* REGISTRATION ERROR */}
+        {/* ERROR */}
 
         {error && (
 
-          <div className="registration-error" role="alert">
+          <div
+            className="registration-error"
+            role="alert"
+          >
 
             <CircleAlert size={22} />
 
@@ -443,7 +583,7 @@ export default function RegistrationForm() {
 
         )}
 
-        {/* SUBMIT BUTTON */}
+        {/* SUBMIT */}
 
         <button
           type="submit"
@@ -470,9 +610,9 @@ export default function RegistrationForm() {
 
               <Ticket size={23} />
 
-              CONFIRM FREE REGISTRATION
+              नोंदणी पूर्ण करा
 
-              <ArrowUpRight size={21} />
+              <ArrowRight size={21} />
 
             </>
 
@@ -481,13 +621,12 @@ export default function RegistrationForm() {
         </button>
 
         <p className="form-bottom-note">
-
-          Free Registration · Digital QR Entry Pass
-
+          मोफत प्रवेश · डिजिटल QR पास
         </p>
 
       </fieldset>
 
     </form>
+
   );
 }

@@ -7,7 +7,6 @@ import {
   MapPin,
   Ticket,
   Phone,
-  ShieldCheck,
   QrCode,
 } from "lucide-react";
 
@@ -17,6 +16,7 @@ import RegistrationForm from
   "@/components/registration/RegistrationForm";
 
 export default function RegisterPage() {
+
   return (
     <>
       <Header />
@@ -27,10 +27,37 @@ export default function RegisterPage() {
 
         <div className="site-container">
 
-          <Link href="/" className="registration-back">
+          <Link
+            href="/"
+            className="registration-back"
+          >
             <ArrowLeft size={18} />
-            मुख्य पृष्ठावर जा
+            मुख्य पृष्ठ
           </Link>
+
+          <div className="mobile-registration-intro">
+
+            <span> AUDIOTRACK PROFESSIONAL </span>
+
+            <h1>मोफत नोंदणी</h1>
+
+            <p>
+              Live Outdoor Demo · सातारा
+            </p>
+
+            <div className="mobile-event-summary">
+
+              <CalendarDays size={17} />
+
+              13 डिसेंबर 2026
+
+              <span>·</span>
+
+              सकाळी 10 ते संध्याकाळी 6
+
+            </div>
+
+          </div>
 
           <div className="registration-layout">
 
@@ -59,37 +86,50 @@ export default function RegisterPage() {
               </h2>
 
               <p className="registration-description">
-                प्रोफेशनल साउंड सिस्टीमचा प्रत्यक्ष अनुभव
-                घेण्यासाठी आणि Audio Industry मधील
-                व्यावसायिकांशी संवाद साधण्यासाठी
-                ही खास संधी.
+                प्रोफेशनल साउंड सिस्टीमचा प्रत्यक्ष
+                अनुभव घेण्याची एक खास संधी.
               </p>
 
               <div className="registration-event-cards">
 
                 <div className="registration-event-card">
+
                   <CalendarDays />
+
                   <div>
-                    <small>EVENT DATE</small>
-                    <strong>रविवार, 13 डिसेंबर 2026</strong>
+                    <small>कार्यक्रमाची तारीख</small>
+                    <strong>
+                      रविवार, 13 डिसेंबर 2026
+                    </strong>
                   </div>
+
                 </div>
 
                 <div className="registration-event-card">
+
                   <Clock />
+
                   <div>
-                    <small>EVENT TIME</small>
-                    <strong>सकाळी 10 ते संध्याकाळी 6</strong>
+                    <small>कार्यक्रमाची वेळ</small>
+                    <strong>
+                      सकाळी 10 ते संध्याकाळी 6
+                    </strong>
                   </div>
+
                 </div>
 
                 <div className="registration-event-card">
+
                   <MapPin />
+
                   <div>
-                    <small>EVENT VENUE</small>
+                    <small>कार्यक्रमाचे ठिकाण</small>
                     <strong>साई सम्राट लॉन्स</strong>
-                    <p>रहिमतपूर रोड, कोडोली, सातारा</p>
+                    <p>
+                      रहिमतपूर रोड, कोडोली, सातारा
+                    </p>
                   </div>
+
                 </div>
 
               </div>
@@ -103,12 +143,7 @@ export default function RegisterPage() {
 
                 <div>
                   <QrCode size={23} />
-                  Digital QR Pass
-                </div>
-
-                <div>
-                  <ShieldCheck size={23} />
-                  Secure Registration
+                  डिजिटल प्रवेश पास
                 </div>
 
               </div>
@@ -123,19 +158,22 @@ export default function RegisterPage() {
 
             </aside>
 
-            <section className="registration-panel">
+            <section
+              id="registration-form"
+              className="registration-panel"
+            >
 
               <div className="registration-panel-heading">
 
                 <div className="registration-ticket-icon">
-                  <Ticket size={30} />
+                  <Ticket size={28} />
                 </div>
 
-                <h2>EVENT REGISTRATION</h2>
+                <h2>आपली माहिती भरा</h2>
 
                 <p>
-                  कृपया खालील माहिती भरून आपली
-                  नोंदणी पूर्ण करा.
+                  नोंदणी पूर्ण करा आणि मोफत
+                  डिजिटल प्रवेश पास मिळवा.
                 </p>
 
               </div>
@@ -147,15 +185,19 @@ export default function RegisterPage() {
           </div>
 
           <footer className="registration-footer">
+
             Organized by Natraj Audio & Lights
+
             <span>
               Designed & Developed by Sparkle Creative
             </span>
+
           </footer>
 
         </div>
 
       </main>
+
     </>
   );
 }
